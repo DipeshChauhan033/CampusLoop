@@ -21,9 +21,9 @@ public class GlobalExceptionHandler {
 	
 	@ExceptionHandler(MaxUploadSizeExceededException.class)
 	public String handleMaxFileException(Exception e,RedirectAttributes redirectAttributes,HttpServletRequest httpServletRequest) {
-		String header = httpServletRequest.getHeader("referer");
+		String header = httpServletRequest.getHeader("Referer");
 		System.out.println(header); 
-		redirectAttributes.addFlashAttribute("result","File size must not axceed 5MB");
-		return "redirect"+header;
+		redirectAttributes.addFlashAttribute("fileError","File size must not axceed 5MB");
+		return "redirect:"+header;
 	}
 }

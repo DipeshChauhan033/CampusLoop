@@ -54,7 +54,7 @@
 
 	<!-- ================= PAGE ================= -->
 	<main class="page">
-		<h2 class="welcome">Welcome Student Home Page</h2>
+
 		<h4 class="post-msg" th:text="${postDoneMSg}"></h4>
 
 		<div th:if="${showForm}" class="form-card">
@@ -65,6 +65,7 @@
 				<div class="field">
 					<label>Resource image</label>
 					<span class="error" th:if="${#fields.hasErrors()}" th:errors="*{resourceimg}"></span>
+					<span class="error" th:if=${fileError} th:text="${fileError}"></span>
 					<input type="file" th:field="*{resourceimg}">
 				</div>
 

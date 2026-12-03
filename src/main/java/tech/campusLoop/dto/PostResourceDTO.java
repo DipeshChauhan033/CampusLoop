@@ -17,11 +17,11 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class StudentsDTO {
+public class PostResourceDTO {
 	private MultipartFile resourceimg;
 	
 	@NotBlank(message="Title cannot be empty")
-	@Size(min=3, max=15, message="Invalid Titile Length")
+	@Size(min=3, max=25, message="Invalid Titile Length")
 	private String title;
 	
 	@NotBlank(message="Description cannot be empty")
