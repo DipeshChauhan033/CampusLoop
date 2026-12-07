@@ -32,6 +32,8 @@ public class ResourceListingEntity {
 	@Column(length = 35)
 	private String description;
 	
+	private String resourceConditionStore;
+	
 	@Column(precision = 10, scale = 2)
 	private BigDecimal price;
 	

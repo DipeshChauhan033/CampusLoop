@@ -1,15 +1,22 @@
 package tech.campusLoop.controller;
 
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -26,13 +33,20 @@ public class StudentController {
 	private ResourceListingService resourceListingService;
 	
 	@GetMapping("/studentHome")
-	public String openStudentHome() {
+	public String openStudentHome(Model model) {
+		
+		model.addAttribute("listOfResources",resourceListingService.readAllResources());
 		return "students";
 	}
 	
 	
-	@GetMapping("/createListining")
-	public String createListening(Model model,RedirectAttributes redirectAttributes){
+	@GetMapping("/student2Home")
+	public String student2() {
+		return "student2";
+	}
+	
+	@GetMapping("/createListing")
+	public String createListing(Model model,RedirectAttributes redirectAttributes){
 	
 		model.addAttribute("showForm",true);
 		model.addAttribute("studentsData",new PostResourceDTO());
@@ -68,7 +82,7 @@ public class StudentController {
 		}
 		
 		
-		//Best approach store file in diffrent folder --static folder for css,js and permanetly imagies bot for userUpload
+		//Best approach store file in diffrent folder --static folder for css,js and permanetly imagies not for userUpload
 		String uploadPath = System.getProperty("user.dir")+ "/uploads/resourceListedimg/";
 
 		File directory = new File(uploadPath);
@@ -83,5 +97,11 @@ public class StudentController {
 		redirectAttributes.addFlashAttribute("postDoneMSg","Your Resource Posted Successfuly");
 		return "redirect:studentHome";
 	}
+	
+	@GetMapping("/userPostedResources")
+	public String userPostedResources() {
+		return "userPostedResources";
+	}
+	
 	
 }

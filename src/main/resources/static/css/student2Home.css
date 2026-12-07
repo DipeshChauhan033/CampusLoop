@@ -1,0 +1,90 @@
+@charset "UTF-8";
+/* ---------- PAGE BODY ---------- */
+.page { max-width: 640px; margin: 0 auto; padding: 36px 20px 60px; }
+
+.post-msg {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	background: #e8f6ee;
+	color: #1c6b3f;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+.post-msg:empty { display: none; }
+
+/* ---------- FORM CARD ---------- */
+.form-card {
+	margin-top: 28px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 28px;
+}
+.form-card h3 {
+	margin: 0 0 20px;
+	font-family: "Sora", sans-serif;
+	font-size: 1.15rem;
+}
+.field { margin-bottom: 18px; }
+.field label {
+	display: block;
+	font-weight: 600;
+	font-size: 0.9rem;
+	margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="number"] {
+	width: 100%;
+	padding: 11px 14px;
+	border: 1.5px solid var(--line);
+	border-radius: 10px;
+	font: inherit;
+	font-size: 1rem; /* 16px stops iOS zoom-on-focus */
+	color: var(--ink);
+	background: var(--surface);
+	transition: border-color .15s;
+}
+.field input[type="text"]:focus,
+.field input[type="number"]:focus { outline: 0; border-color: var(--indigo); }
+.field input[type="file"] {
+	width: 100%;
+	padding: 18px;
+	border: 2px dashed var(--line);
+	border-radius: 10px;
+	background: var(--bg);
+	font: inherit;
+	color: var(--muted);
+	cursor: pointer;
+}
+.field input[type="file"]::file-selector-button {
+	border: 0;
+	background: var(--indigo);
+	color: #fff;
+	padding: 8px 14px;
+	border-radius: 8px;
+	margin-right: 12px;
+	font: 600 0.88rem "DM Sans", sans-serif;
+	cursor: pointer;
+}
+.field .error { display: block; color: var(--danger); font-size: 0.85rem; margin-bottom: 6px; }
+.field .error:empty { display: none; }
+
+.btn-post {
+	width: 100%;
+	border: 0;
+	background: var(--amber);
+	color: var(--ink);
+	font: 700 1rem "DM Sans", sans-serif;
+	padding: 13px;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: filter .15s;
+}
+.btn-post:hover { filter: brightness(0.94); }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 720px) {
+	.page { padding: 24px 16px 48px; }
+	.form-card { padding: 20px 16px; border-radius: 14px; }
+}

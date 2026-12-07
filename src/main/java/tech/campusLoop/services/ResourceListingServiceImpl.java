@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 import org.modelmapper.ModelMapper;
@@ -36,6 +37,7 @@ public class ResourceListingServiceImpl implements ResourceListingService{
 		
 		String filename = UUID.randomUUID().toString()+LocalDateTime.now().toString().replace(":", "-") + postResourceDTO.getResourceimg().getOriginalFilename();
 		resourceListingEntity.setFilename(filename);
+		
 		resourceListingEntity.setDatetime(LocalDateTime.now().toString());
 		
 		ResourceListingEntity saveEntity = resourceListingRepository.save(resourceListingEntity);
@@ -46,6 +48,11 @@ public class ResourceListingServiceImpl implements ResourceListingService{
 		multipartFile.transferTo(file);
 		
 		return saveEntity;
+	}
+
+	@Override
+	public List<ResourceListingEntity> readAllResources() {
+		return resourceListingRepository.findAll();
 	}
 
 }
