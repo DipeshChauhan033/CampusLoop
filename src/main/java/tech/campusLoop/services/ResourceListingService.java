@@ -1,6 +1,7 @@
 package tech.campusLoop.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.web.multipart.MultipartFile;
 
@@ -11,4 +12,8 @@ public interface ResourceListingService {
 	ResourceListingEntity saveResource(String realpath,MultipartFile multipartFile,PostResourceDTO postResourceDTO) throws Exception;
 	
 	List<ResourceListingEntity> readAllResources();
+	
+	Optional<ResourceListingEntity> readResource(int id);
+	
+	ResourceListingEntity updatePostedResourceDetails(String uploadPath,MultipartFile multipartFile, PostResourceDTO postResourceDTO ,int id,String oldFileName) throws Exception;
 }

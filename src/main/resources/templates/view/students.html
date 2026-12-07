@@ -18,25 +18,25 @@
 	
 	<div class="resource-grid">
 
-	<div class="resource-card" th:each="item : ${listOfResources}">
-
-		<div class="rc-img-wrap">
-			<img class="rc-img" th:src="@{/uploadedimages/{uploadedimages}(uploadedimages=${item.filename})}">
-		</div>
-
-		<div class="rc-body">
-			<h1 class="rc-title" th:text="${item.title}"></h1>
-			<p class="rc-desc" th:text="${item.description}"></p>
-			<h2 class="rc-condition" th:text="${item.resourceConditionStore}"></h2>
-			<h1 class="rc-price" th:text="${item.price}"></h1>
-			<p class="rc-location" th:text="${item.pickupLocation}"></p>
-			
-			<a class="rc-buy" >Buy</a>
+		<div class="resource-card" th:each="item : ${listOfResources}">
+	
+			<div class="rc-img-wrap">
+				<img class="rc-img" th:src="@{/uploadedimages/{uploadedimages}(uploadedimages=${item.filename})}">
+			</div>
+	
+			<div class="rc-body">
+				<h1 class="rc-title" th:text="${item.title}"></h1>
+				<p class="rc-desc" th:text="${item.description}"></p>
+				<h2 class="rc-condition" th:text="${item.resourceConditionStore}"></h2>
+				<h1 class="rc-price" th:text="${item.price}"></h1>
+				<p class="rc-location" th:text="${item.pickupLocation}"></p>
+				
+				<a class="rc-buy" >Buy</a>
+			</div>
+	
 		</div>
 
 	</div>
-
-</div>
 	
 	
 	<!-- ================= PAGE ================= -->

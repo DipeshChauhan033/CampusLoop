@@ -2,11 +2,40 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/base}">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insert title here</title>
+<link rel="stylesheet" th:href="@{/css/userPostedResources.css}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 	<section layout:fragment="content">
 		<h2>My posted resources content</h2>
+		<div class="resource-grid">
+			
+			<div class="resource-card" th:each="item : ${listOfResources}">
+				
+				<div class="rc-img-wrap">
+					<img class="rc-img" th:src="@{/uploadedimages/{uploadedimages}(uploadedimages=${item.filename})}">
+				</div>
+				
+				<div class="rc-body">
+					<h1 class="rc-title" th:text="${item.title}"></h1>
+					<p class="rc-desc" th:text="${item.description}"></p>
+					<h2 class="rc-condition" th:text="${item.resourceConditionStore}"></h2>
+					<h1 class="rc-price" th:text="${item.price}"></h1>
+					<p class="rc-location" th:text="${item.pickupLocation}"></p>
+					
+					<a class="rc-update" th:href="@{/students/updateResource(resourceId=${item.resourceid},filename = ${item.filename})}">Update</a>
+					<a class="rc-delete" >Delete</a>
+				</div>
+		
+			</div>
+
+		</div>
+		
 	</section>
 </body>
 </html>

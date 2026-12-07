@@ -7,6 +7,7 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.modelmapper.ModelMapper;
@@ -53,6 +54,50 @@ public class ResourceListingServiceImpl implements ResourceListingService{
 	@Override
 	public List<ResourceListingEntity> readAllResources() {
 		return resourceListingRepository.findAll();
+	}
+
+	@Override
+	public Optional<ResourceListingEntity> readResource(int id) {
+		// TODO Auto-generated method stub
+		return resourceListingRepository.findById(id);
+	}
+
+	@Override
+	@Transactional(rollbackOn = Exception.class)
+	public ResourceListingEntity updatePostedResourceDetails(String uploadPath, MultipartFile multipartFile,
+			PostResourceDTO postResourceDTO, int id, String oldFileName) throws Exception{
+		// TODO Auto-generated method stub
+		if(multipartFile!=null && !multipartFile.isEmpty()) {
+			//New File
+			ResourceListingEntity resourceListingEntity = modelMapper.map(postResourceDTO, ResourceListingEntity.class);
+			resourceListingEntity.setResourceid(id);
+			
+			String filename = UUID.randomUUID().toString()+LocalDateTime.now().toString().replace(":", "-") + postResourceDTO.getResourceimg().getOriginalFilename();
+			
+			resourceListingEntity.setFilename(filename);
+			resourceListingEntity.setDatetime(LocalDateTime.now().toString());
+			
+			ResourceListingEntity saveEntity = resourceListingRepository.save(resourceListingEntity);
+			
+			//Delete OLD File
+			File deleteFile = new File(uploadPath+File.separator+oldFileName);
+			deleteFile.delete();
+			
+			//New File Upload
+			File file = new File(uploadPath,filename);
+			multipartFile.transferTo(file);
+			
+			return saveEntity;
+		}
+		else {
+			ResourceListingEntity resourceListingEntity = modelMapper.map(postResourceDTO, ResourceListingEntity.class);
+			resourceListingEntity.setResourceid(id);
+			resourceListingEntity.setFilename(oldFileName);
+			resourceListingEntity.setDatetime(LocalDateTime.now().toString());
+			ResourceListingEntity saveEntity = resourceListingRepository.save(resourceListingEntity);
+			return saveEntity;
+		}
+		
 	}
 
 }
