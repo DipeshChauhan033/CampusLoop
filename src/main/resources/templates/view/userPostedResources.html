@@ -12,6 +12,8 @@
 </head>
 <body>
 	<section layout:fragment="content">
+		<h4 class="post-msg" th:text="${updateDoneMSG}"></h4>
+		<h4 class="del-msg" th:text="${deleteDoneMSG}"></h4>
 		<h2>My posted resources content</h2>
 		<div class="resource-grid">
 			
@@ -29,9 +31,8 @@
 					<p class="rc-location" th:text="${item.pickupLocation}"></p>
 					
 					<a class="rc-update" th:href="@{/students/updateResource(resourceId=${item.resourceid},filename = ${item.filename})}">Update</a>
-					<a class="rc-delete" >Delete</a>
+					<a class="rc-delete" th:href="@{/students/deleteResource(resourceId=${item.resourceid},filename=${item.filename})}" >Delete</a>
 				</div>
-		
 			</div>
 
 		</div>

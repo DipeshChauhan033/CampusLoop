@@ -100,4 +100,14 @@ public class ResourceListingServiceImpl implements ResourceListingService{
 		
 	}
 
+	@Override
+	@Transactional(rollbackOn = Exception.class)
+	public void deleteResource(int resourceId, String filename, String uploadPath) {
+		// TODO Auto-generated method stub
+		resourceListingRepository.deleteById(resourceId);
+		
+		File deletefile = new File(uploadPath+File.separator+filename);
+		deletefile.delete();
+	}
+
 }

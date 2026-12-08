@@ -16,4 +16,6 @@ public interface ResourceListingService {
 	Optional<ResourceListingEntity> readResource(int id);
 	
 	ResourceListingEntity updatePostedResourceDetails(String uploadPath,MultipartFile multipartFile, PostResourceDTO postResourceDTO ,int id,String oldFileName) throws Exception;
+	
+	void deleteResource(int resourceId,String filename,String uploadPath);
 }

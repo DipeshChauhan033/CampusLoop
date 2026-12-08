@@ -1,1 +1,192 @@
-@charset "UTF-8";
+
+.page {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 36px 20px 60px;
+}
+
+.post-msg {
+	position: relative;
+	z-index: 1001;                 /* stays visible above the backdrop */
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	background: #e8f6ee;
+	color: #1c6b3f;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+.post-msg:empty { display: none; }
+
+/* ---------- FORM CARD (modal overlay) ---------- */
+.form-card {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1000;
+
+	width: min(560px, calc(100% - 32px));
+	max-height: 90vh;
+	overflow-y: auto;
+	margin: 0;
+	padding: 28px;
+
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+
+	box-shadow:
+		0 0 0 100vmax rgba(15, 18, 40, 0.55),   /* dark backdrop */
+		0 20px 60px rgba(0, 0, 0, 0.25);        /* popup shadow */
+	animation: popIn .2s ease-out;
+}
+
+@keyframes popIn {
+	from { opacity: 0; transform: translate(-50%, -46%); }
+	to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.form-card h3 {
+	margin: 0 0 20px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--line);
+	font-family: "Sora", sans-serif;
+	font-size: 1.15rem;
+	color: var(--ink);
+}
+
+/* ---------- FIELDS ---------- */
+.field { margin-bottom: 18px; }
+
+.field label {
+	display: block;
+	margin-bottom: 6px;
+	font-family: "DM Sans", sans-serif;
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--ink);
+}
+
+.field input[type="text"],
+.field input[type="number"] {
+	width: 100%;
+	padding: 11px 14px;
+	border: 1.5px solid var(--line);
+	border-radius: 10px;
+	font: inherit;
+	font-size: 1rem;               /* 16px stops iOS zoom-on-focus */
+	color: var(--ink);
+	background: var(--surface);
+	transition: border-color .15s, box-shadow .15s;
+}
+.field input[type="text"]::placeholder,
+.field input[type="number"]::placeholder { color: var(--muted); opacity: .7; }
+
+.field input[type="text"]:focus,
+.field input[type="number"]:focus {
+	outline: 0;
+	border-color: var(--indigo);
+	box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* file input */
+.field input[type="file"] {
+	width: 100%;
+	padding: 18px;
+	border: 2px dashed var(--line);
+	border-radius: 10px;
+	background: var(--bg);
+	font: inherit;
+	color: var(--muted);
+	cursor: pointer;
+	transition: border-color .15s;
+}
+.field input[type="file"]:hover { border-color: var(--indigo); }
+.field input[type="file"]::file-selector-button {
+	border: 0;
+	background: var(--indigo);
+	color: #fff;
+	padding: 8px 14px;
+	border-radius: 8px;
+	margin-right: 12px;
+	font: 600 0.88rem "DM Sans", sans-serif;
+	cursor: pointer;
+}
+
+/* validation errors */
+.field .error {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--danger);
+	font-size: 0.85rem;
+}
+.field .error:empty { display: none; }
+
+/* ---------- RESOURCE CONDITION (radio group) ---------- */
+.condition-option {
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 8px;
+	margin: 0 18px 6px 0;
+}
+.condition-option input[type="radio"] {
+	display: inline-block;
+	margin: 0;
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	accent-color: var(--indigo);
+	cursor: pointer;
+}
+.condition-option label {
+	display: inline-block;
+	margin: 0;
+	font-weight: 500;
+	line-height: normal;
+	cursor: pointer;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-post {
+	width: 100%;
+	border: 0;
+	background: var(--amber);
+	color: var(--ink);
+	font: 700 1rem "DM Sans", sans-serif;
+	padding: 13px;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: filter .15s, transform .15s;
+}
+.btn-post:hover { filter: brightness(0.94); }
+.btn-post:active { transform: scale(0.99); }
+
+/* optional: add <a class="btn-cancel" th:href="@{/students/home}">Cancel</a> under the button */
+.btn-cancel {
+	display: block;
+	margin-top: 10px;
+	padding: 11px;
+	text-align: center;
+	text-decoration: none;
+	font: 600 0.95rem "DM Sans", sans-serif;
+	color: var(--muted);
+	background: transparent;
+	border: 1.5px solid var(--line);
+	border-radius: 10px;
+	transition: color .15s, border-color .15s;
+}
+.btn-cancel:hover { color: var(--indigo); border-color: var(--indigo); }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 720px) {
+	.page { padding: 24px 16px 48px; }
+	.form-card {
+		width: calc(100% - 24px);
+		max-height: 92vh;
+		padding: 20px 16px;
+		border-radius: 14px;
+	}
+	.condition-option { margin-right: 14px; }
+}

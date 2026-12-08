@@ -1,6 +1,4 @@
 @charset "UTF-8";
-/* ---------- MY POSTED RESOURCE CARDS ---------- */
-
 /* ---------- PAGE TITLE ---------- */
 h2:has(+ .resource-grid) {
 	position: relative;
@@ -26,7 +24,37 @@ h2:has(+ .resource-grid)::after {
 	border-radius: 999px;
 	background: var(--indigo);
 }
+.post-msg {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	background: #e8f6ee;
+	color: #1c6b3f;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+.post-msg:empty { display: none; }
 
+.post-msg {
+	position: relative;
+	z-index: 1001;
+}
+
+.del-msg {
+	margin: 12px 0 0;
+	padding: 10px 14px;
+	background: #fde8e8;
+	color: #9b1c1c;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	font-weight: 500;
+}
+.del-msg:empty { display: none; }
+
+.del-msg {
+	position: relative;
+	z-index: 1001;
+}
 .resource-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

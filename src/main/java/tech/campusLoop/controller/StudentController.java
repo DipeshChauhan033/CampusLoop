@@ -119,7 +119,7 @@ public class StudentController {
 	}
 	
 	@PostMapping("/updateResource")
-	public String saveUpdateResource(@RequestParam("resourceid") int resourceId,@RequestParam("oldfilename") String oldfilename,@ModelAttribute("postedResourceData") @Valid PostResourceDTO postResourceDTO,BindingResult bindingResult,RedirectAttributes redirectAttributes) throws Exception {
+	public String saveUpdateResource(@RequestParam("resourceid") int resourceId,@RequestParam("oldfilename") String oldfilename,@ModelAttribute("postedResourceData") @Valid PostResourceDTO postResourceDTO,BindingResult bindingResult,RedirectAttributes redirectAttributes,Model model) throws Exception {
 		
 		MultipartFile multipartFile = postResourceDTO.getResourceimg();
 		long size = multipartFile.getSize();
@@ -135,6 +135,9 @@ public class StudentController {
 		}
 		
 		if(bindingResult.hasErrors()) {
+			// re-add values the hidden fields need
+	        model.addAttribute("resourceid", resourceId);
+	        model.addAttribute("filename", oldfilename);
 			 return "updateResource";
 		}
 		
@@ -143,9 +146,18 @@ public class StudentController {
 		
 		resourceListingService.updatePostedResourceDetails(uploadPath, multipartFile, postResourceDTO, resourceId, oldfilename);
 		
+		redirectAttributes.addFlashAttribute("updateDoneMSG", "Resource Updated..");
 		return "redirect:userPostedResources";
 	}
 	
+	
+	@GetMapping("/deleteResource")
+	public String deleteResource(@RequestParam("resourceId") int resourceId,@RequestParam("filename") String filename,RedirectAttributes redirectAttributes) {
+		String uploadPath = System.getProperty("user.dir")+ "/uploads/resourceListedimg/";
+		redirectAttributes.addFlashAttribute("deleteDoneMSG","Resource Deleted..");
+		resourceListingService.deleteResource(resourceId, filename, uploadPath);
+		return "redirect:userPostedResources";
+	}
 	
 	
 }
